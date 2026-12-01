@@ -94,7 +94,7 @@
       "card": {
         "feed": "Gasbefeuerte Trockner haben einen hohen Energiebedarf. Mikrowellentrocknung hat das Potenzial, den Energiebedarf um 50 % und die Durchlaufzeit um 75 % zu senken, je nach Prozessführung.",
         "process": "Versuchsprogramm, Charakterisierung des Trockners und elektromagnetische und thermische 3D-Modelle in COMSOL.",
-        "product": "Projektbericht, drei Konferenzbeiträge und eine Publikation.",
+        "product": "Simulationen zeigten, welche Probenposition die meiste Mikrowellenleistung aufnimmt. Projektbericht, drei Konferenzbeiträge und eine Publikation.",
         "tools": [
           "COMSOL Multiphysics",
           "Energiebilanzen",
@@ -108,7 +108,7 @@
         "Energiebilanzen",
         "Labormesstechnik"
       ],
-      "result": "Projektbericht, Ergebnisse auf drei Konferenzen (1 national, 2 international) und in einer Publikation.",
+      "result": "Die Simulationen mit einer Ziegelprobe zeigten, dass die Probenposition stark beeinflusst, wie viel Mikrowellenleistung aufgenommen wird. Eine von fünf simulierten Höhen nahm etwas mehr Leistung auf als die Standardhöhe, die Absorption war am höchsten, wenn die größte Fläche den Magnetrons zugewandt war, und ein Modenrührer brachte keinen Vorteil. Die Erkenntnisse lieferten eine Grundlage für die Umgestaltung der Versuchsanlage. Das Projekt führte zu einem Projektbericht, Beiträgen auf drei Konferenzen (1 national, 2 international) und einer Publikation.",
       "publication": {
         "text": "Vortrag und veröffentlichte Kurzfassung: „Modelling of a lab-scale microwave dryer for thermally thick materials“, 2nd International Workshop on Reacting Particle-Gas Systems, Otto-von-Guericke-Universität Magdeburg, 2025, S. 128–130, doi:10.25673/118928",
         "url": "https://doi.org/10.25673/118928"

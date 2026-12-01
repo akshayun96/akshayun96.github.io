@@ -94,7 +94,7 @@
       "card": {
         "feed": "Gas-fired dryers use a lot of energy. Microwave drying could cut energy use by 50% and lead time by 75%, depending on how the process is run.",
         "process": "Test plan, dryer characterisation and 3D electromagnetic and thermal models in COMSOL.",
-        "product": "Project report, three conference presentations and one publication.",
+        "product": "Simulations showed which sample position absorbs the most microwave power. Project report, three conference presentations and one publication.",
         "tools": [
           "COMSOL Multiphysics",
           "Energy balances",
@@ -108,7 +108,7 @@
         "Energy balances",
         "Laboratory measurement"
       ],
-      "result": "Project report, results presented at one national and two international conferences, and one publication.",
+      "result": "The simulations, run with a clay brick sample, showed that its position strongly affects how much microwave power it absorbs. One of five simulated heights absorbed slightly more than the standard height, absorption was highest with the largest face turned towards the magnetrons, and a mode stirrer brought no benefit. These findings gave a basis for redesigning the test rig. The work led to a project report, presentations at one national and two international conferences, and one publication.",
       "publication": {
         "text": "Talk and published abstract: “Modelling of a lab-scale microwave dryer for thermally thick materials”, 2nd International Workshop on Reacting Particle-Gas Systems, Otto von Guericke University Magdeburg, 2025, pp. 128–130, doi:10.25673/118928",
         "url": "https://doi.org/10.25673/118928"
