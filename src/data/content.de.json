@@ -203,7 +203,7 @@
       "context": "Studentisches Projekt · Bosch Limited",
       "card": {
         "feed": "Die Endbearbeitung brauchte zwei Bearbeitungsschritte und begrenzte die Ausbringung je Schicht.",
-        "process": "Schleifparameter mit der Taguchi-Methode optimiert, im Team zu viert.",
+        "process": "Schleifparameter mit der Taguchi-Methode optimiert.",
         "product": "Ein Schleifschritt statt zwei: kürzere Bearbeitungszeit, eine Maschine entfällt.",
         "tools": [
           "Taguchi-Methode",
@@ -211,7 +211,7 @@
         ]
       },
       "problem": "Die Endbearbeitung der Förderpumpen-Gleitstößel brauchte zwei Bearbeitungsschritte und begrenzte die Ausbringung je Schicht.",
-      "whatIDid": "In einem studentischen Projekt zu viert bei Bosch haben wir die Schleifparameter mit der Taguchi-Methode optimiert, sodass ein Schleifschritt das Schleifen und Superfinishen ersetzte.",
+      "whatIDid": "In einem studentischen Projekt bei Bosch habe ich an der Optimierung der Schleifparameter mit der Taguchi-Methode gearbeitet, sodass ein Schleifschritt das Schleifen und Superfinishen ersetzte.",
       "tools": [
         "Taguchi-Methode",
         "Bosch-Produktionssystem"

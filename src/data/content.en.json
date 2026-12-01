@@ -203,7 +203,7 @@
       "context": "Student project · Bosch Limited",
       "card": {
         "feed": "Finishing took two machining steps and limited the output per shift.",
-        "process": "Optimised the grinding parameters with the Taguchi method, in a team of four.",
+        "process": "Optimised the grinding parameters with the Taguchi method.",
         "product": "One grinding step instead of two: shorter cycle time and one machine no longer needed.",
         "tools": [
           "Taguchi method",
@@ -211,7 +211,7 @@
         ]
       },
       "problem": "Finishing the sliding tappets for feed pumps took two machining steps and limited the output per shift.",
-      "whatIDid": "In a four-person student project at Bosch, we optimized the grinding parameters with the Taguchi method so that one grinding step replaced grinding plus super-finishing.",
+      "whatIDid": "In a student project at Bosch, I worked on optimizing the grinding parameters with the Taguchi method so that one grinding step replaced grinding plus super-finishing.",
       "tools": [
         "Taguchi method",
         "Bosch Production System"
