@@ -9,13 +9,11 @@
     "nav": {
       "projects": "Projekte",
       "experience": "Berufserfahrung",
-      "education": "Ausbildung",
-      "skills": "Kenntnisse",
+      "skills": "Kenntnisse & Ausbildung",
       "contact": "Kontakt"
     },
-    "switchLanguage": "English",
     "switchLanguageLabel": "This page in English",
-    "downloadCv": "Lebenslauf herunterladen (Deutsch)",
+    "downloadCv": "Lebenslauf herunterladen",
     "downloadCvOther": "CV (English)",
     "projectLabels": {
       "problem": "Problem",
@@ -26,7 +24,7 @@
     },
     "smallProjectsTitle": "Weitere Studienprojekte",
     "certificatesTitle": "Zertifikate",
-    "readMore": "Mehr erfahren",
+    "readMore": "Projektdetails",
     "backToProjects": "Zurück zu den Projekten",
     "legal": "Impressum",
     "present": "heute",
@@ -34,13 +32,36 @@
     "emailLabel": "E-Mail",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
-    "highlightsLabel": "Kennzahlen"
+    "highlightsLabel": "Kennzahlen",
+    "navLabel": "Hauptnavigation",
+    "cvShort": "CV",
+    "educationTitle": "Ausbildung",
+    "earlierShow": "{n} frühere Stationen anzeigen",
+    "earlierHide": "Frühere Stationen ausblenden",
+    "viewProfile": "Profil ansehen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "stream": {
+      "intro": "Jedes Projekt liest sich wie ein Prozess:",
+      "feed": "Zulauf",
+      "feedHint": "das Problem",
+      "process": "Prozess",
+      "processHint": "mein Beitrag",
+      "product": "Produkt",
+      "productHint": "das Ergebnis"
+    },
+    "levels": [
+      "Grundkenntnisse",
+      "gut",
+      "sehr gut"
+    ]
   },
   "hero": {
     "name": "Akshay Ujjani Narasimhaiah",
-    "role": "Verfahrens- und Projektingenieur: Prozessoptimierung, thermische Verfahren und CFD",
+    "role": "Verfahrens- und Projektingenieur",
+    "statement": "Ich messe, modelliere und verbessere thermische Prozesse.",
     "location": "Magdeburg, Deutschland",
-    "bio": "Ich bin Verfahrensingenieur in Magdeburg. Zwei Jahre lang habe ich in einem Dachziegelwerk Tunnelöfen, Trocknungsanlagen und Dampferzeuger betreut. Danach habe ich zwei Jahre an der Otto-von-Guericke-Universität Magdeburg untersucht, wie die Prozessführung den Energiebedarf von Mikrowellentrocknern beeinflusst. Mit OpenFOAM und COMSOL erstelle ich Simulationsmodelle für praktische Fragen aus dem Anlagenbetrieb: Energiebedarf, Sicherheit und Durchsatz. Ich suche eine Stelle in Deutschland in der Verfahrenstechnik, im Anlagenbau, als Projektingenieur oder in der Simulation.",
+    "bio": "Zwei Jahre Betrieb von Tunnelöfen, Trocknungsanlagen und Dampferzeugern in einem Dachziegelwerk, danach zwei Jahre Forschung zur Mikrowellentrocknung an der Otto-von-Guericke-Universität Magdeburg. Mit OpenFOAM und COMSOL erstelle ich Simulationsmodelle für praktische Fragen aus dem Anlagenbetrieb: Energiebedarf, Sicherheit und Durchsatz.",
     "openTo": "Offen für: Stellen in Verfahrenstechnik, Anlagenbau, Projektierung und Simulation · Deutschland · alle Prozessindustrien",
     "headshot": {
       "src": "/images/headshot.jpg",
@@ -49,22 +70,37 @@
   },
   "highlights": [
     {
+      "value": "+20 %",
+      "label": "Produktqualität bei Nelskamp"
+    },
+    {
+      "value": "−10 %",
+      "label": "Durchlaufzeit bei Nelskamp"
+    },
+    {
       "value": "2 Jahre",
       "label": "Betrieb von Tunnelöfen, Trocknungsanlagen und Dampferzeugern"
     },
     {
-      "value": "+20 % / −10 %",
-      "label": "Produktqualität / Durchlaufzeit bei Nelskamp"
-    },
-    {
       "value": "3 + 1",
-      "label": "Konferenzbeiträge und Publikation zur Mikrowellentrocknung"
+      "label": "Konferenzbeiträge und eine Publikation zur Mikrowellentrocknung"
     }
   ],
   "projects": [
     {
       "slug": "microwave-drying",
-      "title": "Mikrowellentrocknung von Dachziegeln (Forschungsprojekt, OVGU)",
+      "title": "Mikrowellentrocknung von Dachziegeln",
+      "context": "Forschungsprojekt · OVGU Magdeburg",
+      "card": {
+        "feed": "Gasbefeuerte Trockner haben einen hohen Energiebedarf. Mikrowellentrocknung hat das Potenzial, den Energiebedarf um 50 % und die Durchlaufzeit um 75 % zu senken, je nach Prozessführung.",
+        "process": "Versuchsprogramm, Charakterisierung des Trockners und elektromagnetische und thermische 3D-Modelle in COMSOL.",
+        "product": "Projektbericht, drei Konferenzbeiträge und eine Publikation.",
+        "tools": [
+          "COMSOL Multiphysics",
+          "Energiebilanzen",
+          "Labormesstechnik"
+        ]
+      },
       "problem": "Gasbefeuerte Konvektionstrockner haben einen hohen Energiebedarf. Mikrowellentrocknung hat das Potenzial, den Energiebedarf um 50 % und die Durchlaufzeit um 75 % zu senken. Wie viel davon erreicht wird, hängt von der Prozessführung ab.",
       "whatIDid": "Im BMWK-geförderten IGF-Projekt habe ich das Versuchsprogramm für Dachziegel geplant und durchgeführt und den Trockner mittels Impedanzanpassung, Reflexionsmessung und Energiebilanzen charakterisiert. Ich habe das Trocknungsmodell erstellt, elektromagnetische und thermische 3D-Simulationen der gesamten Trocknungskammer in COMSOL Multiphysics aufgebaut und die technische Modernisierung des Labortrockners in Abstimmung mit dem Projektpartner MFPA Weimar koordiniert.",
       "tools": [
@@ -91,7 +127,19 @@
     },
     {
       "slug": "pem-separator",
-      "title": "Anodenwasserabscheider für die PEM-Elektrolyse (Masterarbeit, FEST GmbH)",
+      "title": "Anodenwasserabscheider für die PEM-Elektrolyse",
+      "context": "Masterarbeit · FEST GmbH",
+      "card": {
+        "feed": "Sauerstoff und Anodenwasser zuverlässig trennen, bei möglichst kompakter Bauform.",
+        "process": "Zweiphasiges CFD-Modell in OpenFOAM, Vergleich von Prallblech-Konfigurationen und Betriebsdrücken.",
+        "product": "Optimale Prallblech-Konfiguration und optimaler Betriebsdruck ermittelt. FEST nutzte die Ergebnisse für das Scale-up.",
+        "tools": [
+          "OpenFOAM",
+          "SALOME",
+          "snappyHexMesh",
+          "ParaView"
+        ]
+      },
       "problem": "Modulare PEM-Elektrolysesysteme brauchen einen Abscheider, der Sauerstoff und Wasser am Anodenaustritt zuverlässig trennt, bei möglichst kompakter Bauform.",
       "whatIDid": "Ich habe ein CFD-Modell der Zweiphasentrennung im Anodenwasserabscheider implementiert und verschiedene Prallblech-Konfigurationen und Betriebsdrücke verglichen.",
       "tools": [
@@ -116,7 +164,18 @@
     },
     {
       "slug": "hydrogen-ex-zone",
-      "title": "Ex-Zone für eine Wasserstoff-Ausblaseleitung (Praktikum, FEST GmbH)",
+      "title": "Ex-Zone für eine Wasserstoff-Ausblaseleitung",
+      "context": "Praktikum · FEST GmbH",
+      "card": {
+        "feed": "Die Ex-Zone um die Ausblaseleitung war zuvor überschätzt worden.",
+        "process": "Wasserstofffreisetzung für mehrere Windgeschwindigkeiten mit FDS und Fluent simuliert.",
+        "product": "Eine simulationsgestützte Ex-Zone ersetzte die überschätzte Zone.",
+        "tools": [
+          "FDS",
+          "Smokeview",
+          "ANSYS Fluent"
+        ]
+      },
       "problem": "Die Ex-Zone um die Ausblaseleitung einer PEM-Elektrolyseanlage war zuvor überschätzt worden.",
       "whatIDid": "Ich habe die Wasserstofffreisetzung aus der Ausblaseleitung für mehrere Windgeschwindigkeiten mit FDS und Fluent simuliert und die Ergebnisse in Smokeview ausgewertet.",
       "tools": [
@@ -140,7 +199,17 @@
     },
     {
       "slug": "bosch-cycle-time",
-      "title": "Kürzere Bearbeitungszeit für Förderpumpen-Gleitstößel (Bosch Limited)",
+      "title": "Kürzere Bearbeitungszeit für Förderpumpen-Gleitstößel",
+      "context": "Studentisches Projekt · Bosch Limited",
+      "card": {
+        "feed": "Die Endbearbeitung brauchte zwei Bearbeitungsschritte und begrenzte die Ausbringung je Schicht.",
+        "process": "Schleifparameter mit der Taguchi-Methode optimiert, im Team zu viert.",
+        "product": "Ein Schleifschritt statt zwei: kürzere Bearbeitungszeit, eine Maschine entfällt.",
+        "tools": [
+          "Taguchi-Methode",
+          "Bosch-Produktionssystem"
+        ]
+      },
       "problem": "Die Endbearbeitung der Förderpumpen-Gleitstößel brauchte zwei Bearbeitungsschritte und begrenzte die Ausbringung je Schicht.",
       "whatIDid": "In einem studentischen Projekt zu viert bei Bosch haben wir die Schleifparameter mit der Taguchi-Methode optimiert, sodass ein Schleifschritt das Schleifen und Superfinishen ersetzte.",
       "tools": [
@@ -172,23 +241,6 @@
       "text": "Analyse der Strömungseigenschaften bei der Umströmung eines Adlers."
     }
   ],
-  "approach": {
-    "title": "Arbeitsweise",
-    "steps": [
-      {
-        "title": "Messen",
-        "text": "Versuchspläne, Energiebilanzen und Anlagendaten, vom Labor-Mikrowellentrockner bis zum Dachziegelwerk."
-      },
-      {
-        "title": "Modellieren",
-        "text": "CFD- und Multiphysik-Modelle in OpenFOAM, COMSOL Multiphysics, FDS und Fluent."
-      },
-      {
-        "title": "Verbessern",
-        "text": "Ergebnisse in Auslegungs- und Betriebsentscheidungen umsetzen: Abscheiderdesign, Ex-Zonen, Schleifparameter."
-      }
-    ]
-  },
   "experience": [
     {
       "role": "Wissenschaftlicher Mitarbeiter",
@@ -292,7 +344,7 @@
         "Prozessoptimierung",
         "Prozesssimulation",
         "Prozesssicherheit",
-        "CO2-Emissionsminderung",
+        "CO₂-Emissionsminderung",
         "Trocknungstechnik",
         "Mikrowellentrocknung",
         "Thermische Verfahren",
@@ -351,6 +403,7 @@
     "Introduction to Programming with MATLAB (Coursera, 10/2020)"
   ],
   "contact": {
+    "title": "Sie suchen einen Ingenieur für Verfahrenstechnik, Anlagenbau, Projektierung oder Simulation?",
     "email": "akshayun1996@gmail.com",
     "linkedin": "https://www.linkedin.com/in/akshay-ujjani-narasimhaiah-523932116",
     "github": null

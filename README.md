@@ -2,7 +2,7 @@
 
 Personal portfolio website in English (`/en/`) and German (`/de/`), built with [Astro](https://astro.build) as a static site and hosted free on GitHub Pages.
 
-No analytics, cookies, trackers, CDNs or external fonts, so no cookie banner is needed.
+No analytics, cookies, trackers, CDNs or external fonts (IBM Plex is bundled with the site), so no cookie banner is needed.
 
 ## Run locally
 
@@ -26,13 +26,13 @@ Change text there, not in the components. `npm run build` first runs `scripts/ch
 
 Notes:
 
-- **Projects:** 3–5 entries in `projects`. Keep `slug` identical in both files. `images` is a list (the first one is shown on the card, all of them on the detail page; an empty list gives a card without an image). Set `detailPage` to `true` to create `/en/projects/<slug>/`. `publication` is `{ "text", "url" }` or `null`. `smallProjects` are listed under the cards without images or detail pages.
-- **Hero:** `openTo` is the line under the CV buttons. `highlights` are the key-figure tiles under the hero; use only figures that are on your CV.
-- **How I work:** `approach.steps` are the three numbered tiles after the projects.
-- **Experience / education:** `end: null` shows "present" / "heute". Newest first. Education `notes` is a list of short lines.
+- **Projects:** 3–5 entries in `projects`. Keep `slug` identical in both files. `images` is a list (the first one is shown on the card, all of them on the detail page; an empty list gives a card without an image). Set `detailPage` to `true` to create `/en/projects/<slug>/`. `publication` is `{ "text", "url" }` or `null`. `card` holds the short texts for the home page; `problem`, `whatIDid` and `result` are the full texts on the detail page. `smallProjects` are listed under the cards, without images or detail pages.
+- **Hero:** `statement` is the large sentence. `openTo` is the line under the CV buttons. `highlights` are the key figures under the hero; use only figures that are on your CV.
+- **Skills:** a level in brackets that matches `ui.levels` becomes dots, e.g. `OpenFOAM (advanced)`; any other bracket, e.g. `English (C1)`, stays as text.
+- **Experience / education:** `end: null` shows "present" / "heute". Newest first; the first four jobs are always visible (`VISIBLE_JOBS` in `src/pages/[lang]/index.astro`). Education `notes` is a list of short lines.
 - **Contact:** set `github` to `null` to hide it.
 - **Legal notice / Impressum:** `legal` holds your name and email. Do not add a home address or phone number here.
-- Section order and layout live in `src/pages/[lang]/index.astro`; colours (one accent, light and dark) at the top of `src/styles/global.css`.
+- Section order and layout live in `src/pages/[lang]/index.astro`; colours (teal accent, amber for results; light and dark) at the top of `src/styles/global.css`.
 
 ## Replace images and CVs
 
@@ -41,7 +41,8 @@ Files in `public/` are served as-is from the site root.
 - **Headshot:** `public/images/headshot.jpg` (portrait photos are cropped to a circle, focused near the top). Set its `alt` text in both JSON files.
 - **Project images:** put them in `public/images/` and list them in each project's `images` with `src` and `alt`.
 - **CVs:** overwrite `public/cv/Akshay_Ujjani_Narasimhaiah_CV.pdf` and `public/cv/Akshay_Ujjani_Narasimhaiah_Lebenslauf.pdf` with your real PDFs (keep the file names, or change `cv` in the JSON files).
-- Images can have any aspect ratio; cards show them uncropped in a 16:9 box.
+- Images can have any aspect ratio; cards show them uncropped.
+- **Share images** (`public/og/og-en.png`, `og-de.png`, 1200 × 630): shown when the link is shared, e.g. on LinkedIn. They contain your name, role and `statement`, so replace them if those change.
 
 ## Publish on GitHub Pages
 

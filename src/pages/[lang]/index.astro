@@ -1,128 +1,241 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Job from '../../components/Job.astro';
 import { content, langs } from '../../content.js';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 
 const { lang } = Astro.params;
 const t = content[lang];
-const L = t.ui.projectLabels;
+const S = t.ui.stream;
+
+// The newest jobs stay visible; the rest sit behind the "earlier roles" button.
+const VISIBLE_JOBS = 4;
+const earlier = t.experience.slice(VISIBLE_JOBS);
+
+// "OpenFOAM (advanced)" → name + level dots; "English (C1)" → name + plain note; no brackets → name only
+const parseSkill = (item) => {
+  const [, name, note] = item.match(/^(.*?)(?: \(([^()]*)\))?$/);
+  return { name, note, level: t.ui.levels.indexOf(note) + 1 };
+};
+const dots = (level) => t.ui.levels.map((_, i) => i < level);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t.hero.name,
+  jobTitle: t.hero.role,
+  description: t.meta.description,
+  url: new URL(`/${lang}/`, Astro.site),
+  image: new URL(t.hero.headshot.src, Astro.site),
+  sameAs: [t.contact.linkedin, t.contact.github].filter(Boolean),
+  alumniOf: t.education.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.school })),
+};
 ---
-<Layout lang={lang}>
+<Layout lang={lang} flow jsonLd={jsonLd}>
+  <div class="pipe" aria-hidden="true"></div>
+
   <section class="hero" aria-labelledby="hero-name">
-    <div>
-      <h1 id="hero-name">{t.hero.name}</h1>
-      <p class="role">{t.hero.role}</p>
-      <p class="muted location">{t.hero.location}</p>
-      <p class="bio">{t.hero.bio}</p>
-      <p class="actions">
-        <a class="button" href={t.cv.own} download>{t.ui.downloadCv}</a>
-        <a class="button secondary" href={t.cv.other} download>{t.ui.downloadCvOther}</a>
-      </p>
-      <p class="open-to">{t.hero.openTo}</p>
+    <div class="hero-grid">
+      <div>
+        <p class="status node mono">{t.hero.location}</p>
+        <h1 id="hero-name">{t.hero.name}</h1>
+        <p class="role">{t.hero.role}</p>
+        <p class="statement">{t.hero.statement}</p>
+        <p class="bio">{t.hero.bio}</p>
+        <p class="actions">
+          <a class="button" href={t.cv.own} download>{t.ui.downloadCv}</a>
+          <a class="button secondary" href={t.cv.other} download>{t.ui.downloadCvOther}</a>
+        </p>
+        <p class="open-to">{t.hero.openTo}</p>
+      </div>
+      <img class="headshot" src={t.hero.headshot.src} alt={t.hero.headshot.alt} width="220" height="220" />
     </div>
-    <img class="headshot" src={t.hero.headshot.src} alt={t.hero.headshot.alt} width="240" height="240" />
-    <ul class="highlights" aria-label={t.ui.highlightsLabel}>
-      {t.highlights.map((h) => <li><strong>{h.value}</strong> <span>{h.label}</span></li>)}
+    <ul class="figures" aria-label={t.ui.highlightsLabel}>
+      {t.highlights.map((h) => <li class="node"><strong>{h.value}</strong> <span>{h.label}</span></li>)}
     </ul>
   </section>
 
   <section id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">{t.ui.nav.projects}</h2>
-    <ul class="cards">
-      {t.projects.map((p) => (
-        <li class="card">
-          {p.images[0] && <div class="card-media"><img src={p.images[0].src} alt={p.images[0].alt} width="640" height="360" loading="lazy" /></div>}
-          <div class="card-body">
-            <h3>{p.title}</h3>
-            <dl>
-              <dt>{L.problem}</dt><dd>{p.problem}</dd>
-              <dt>{L.whatIDid}</dt><dd>{p.whatIDid}</dd>
-              <dt>{L.tools}</dt>
-              <dd><ul class="tags">{p.tools.map((tool) => <li>{tool}</li>)}</ul></dd>
-              <dt>{L.result}</dt><dd>{p.result}</dd>
-              {p.publication && (<><dt>{L.publication}</dt><dd><a href={p.publication.url} rel="noopener">{p.publication.text}</a></dd></>)}
-            </dl>
-            {p.detailPage && (
-              <a class="card-link" href={`/${lang}/projects/${p.slug}/`}>{t.ui.readMore}<span class="visually-hidden">: {p.title}</span> →</a>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-    <h3 class="subhead">{t.ui.smallProjectsTitle}</h3>
-    <ul class="small-projects">
-      {t.smallProjects.map((s) => <li><strong>{s.title}.</strong> {s.text}</li>)}
-    </ul>
-  </section>
-
-  <section id="approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">{t.approach.title}</h2>
-    <ol class="steps">
-      {t.approach.steps.map((step) => (
-        <li>
-          <h3>{step.title}</h3>
-          <p>{step.text}</p>
+    <p class="flow-legend">
+      <span>{S.intro}</span>
+      <span class="flow-chain">
+        <span><b>{S.feed}</b> {S.feedHint}</span>
+        <span aria-hidden="true">→</span>
+        <span><b>{S.process}</b> {S.processHint}</span>
+        <span aria-hidden="true">→</span>
+        <span><b class="is-product">{S.product}</b> {S.productHint}</span>
+      </span>
+    </p>
+    <ol class="units">
+      {t.projects.map((p, i) => (
+        <li class="unit node">
+          <article class="unit-card">
+            {p.images[0] && <div class="unit-media"><img src={p.images[0].src} alt={p.images[0].alt} width="640" height="360" loading="lazy" /></div>}
+            <div class="unit-body">
+              <p class="unit-tag mono">U-{101 + i}<span aria-hidden="true"> · </span> <span class="unit-context">{p.context}</span></p>
+              <h3>{p.detailPage ? <a class="unit-link" href={`/${lang}/projects/${p.slug}/`}>{p.title}</a> : p.title}</h3>
+              <dl class="stream">
+                <div><dt>{S.feed}</dt><dd>{p.card.feed}</dd></div>
+                <div><dt>{S.process}</dt><dd>{p.card.process}</dd></div>
+                <div class="is-product"><dt>{S.product}</dt><dd>{p.card.product}</dd></div>
+                {p.publication && <div><dt>{t.ui.projectLabels.publication}</dt><dd><a href={p.publication.url} rel="noopener">{p.publication.url.replace(/^https:\/\/doi\.org\//, 'doi:')}</a></dd></div>}
+              </dl>
+              <div class="unit-foot">
+                <ul class="tags" aria-label={t.ui.projectLabels.tools}>{p.card.tools.map((tool) => <li>{tool}</li>)}</ul>
+                {p.detailPage && <span class="unit-more" aria-hidden="true">{t.ui.readMore} →</span>}
+              </div>
+            </div>
+          </article>
         </li>
       ))}
     </ol>
+    <h3 class="subhead">{t.ui.smallProjectsTitle}</h3>
+    <ul class="side-streams">
+      {t.smallProjects.map((s) => <li><strong>{s.title}</strong> <span class="muted">{s.text}</span></li>)}
+    </ul>
   </section>
 
   <section id="experience" aria-labelledby="experience-title">
     <h2 id="experience-title">{t.ui.nav.experience}</h2>
-    <ol class="timeline">
-      {t.experience.map((job) => (
-        <li>
-          <p class="dates">{job.start} – {job.end ?? t.ui.present}</p>
-          <h3>{job.role}</h3>
-          <p class="muted">{job.company} · {job.location}</p>
-          <ul>{job.points.map((pt) => <li>{pt}</li>)}</ul>
-        </li>
-      ))}
+    <ol class="jobs">
+      {t.experience.slice(0, VISIBLE_JOBS).map((job) => <Job job={job} present={t.ui.present} />)}
     </ol>
-  </section>
-
-  <section id="education" aria-labelledby="education-title">
-    <h2 id="education-title">{t.ui.nav.education}</h2>
-    <ol class="timeline">
-      {t.education.map((e) => (
-        <li>
-          <p class="dates">{e.start} – {e.end ?? t.ui.present}</p>
-          <h3>{e.degree}</h3>
-          <p class="muted">{e.school} · {e.location}</p>
-          {e.notes.map((n) => <p>{n}</p>)}
-        </li>
-      ))}
-    </ol>
+    {earlier.length > 0 && (
+      <details class="earlier">
+        <summary>
+          <span class="when-closed">{t.ui.earlierShow.replace('{n}', earlier.length)}</span>
+          <span class="when-open">{t.ui.earlierHide}</span>
+        </summary>
+        <ol class="jobs">
+          {earlier.map((job) => <Job job={job} present={t.ui.present} />)}
+        </ol>
+      </details>
+    )}
   </section>
 
   <section id="skills" aria-labelledby="skills-title">
     <h2 id="skills-title">{t.ui.nav.skills}</h2>
-    <div class="skills">
-      {t.skills.map((s) => (
-        <div>
-          <h3>{s.group}</h3>
-          <ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul>
-        </div>
+    <p class="level-legend" aria-hidden="true">
+      {t.ui.levels.map((level, i) => (
+        <span><span class="dots">{dots(i + 1).map((on) => <i class:list={{ on }} />)}</span> {level}</span>
       ))}
+    </p>
+    <div class="toolbox">
+      {t.skills.map((s) => {
+        const items = s.items.map(parseSkill);
+        return (
+          <div class="panel">
+            <h3>{s.group}</h3>
+            {items.some((i) => i.note) ? (
+              <ul class="skill-rows">
+                {items.map(({ name, note, level }) => (
+                  <li>
+                    {level > 0 ? (
+                      <>
+                        <span>{name}<span class="visually-hidden"> ({note})</span></span>
+                        <span class="dots" aria-hidden="true">{dots(level).map((on) => <i class:list={{ on }} />)}</span>
+                      </>
+                    ) : (
+                      <><span>{name}</span>{note && <span class="skill-note mono">{note}</span>}</>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul class="tags">{items.map((i) => <li>{i.name}</li>)}</ul>
+            )}
+          </div>
+        );
+      })}
     </div>
+
+    <h3 class="subhead" id="education">{t.ui.educationTitle}</h3>
+    <ol class="degrees">
+      {t.education.map((e) => (
+        <li class="panel">
+          <p class="degree-when mono">{e.start} – {e.end ?? t.ui.present}</p>
+          <h4>{e.degree}</h4>
+          <p class="degree-where">{e.school}<span aria-hidden="true"> · </span>{e.location}</p>
+          {e.notes.map((n) => <p class="degree-note">{n}</p>)}
+        </li>
+      ))}
+    </ol>
+
     <h3 class="subhead">{t.ui.certificatesTitle}</h3>
-    <ul class="small-projects">{t.certificates.map((c) => <li>{c}</li>)}</ul>
+    <ul class="certs">{t.certificates.map((c) => <li>{c}</li>)}</ul>
   </section>
 
   <section id="contact" aria-labelledby="contact-title">
     <h2 id="contact-title">{t.ui.nav.contact}</h2>
-    <p>{t.ui.contactIntro}</p>
-    <ul class="contact">
-      <li><span class="muted">{t.ui.emailLabel}</span> <a href={`mailto:${t.contact.email}`}>{t.contact.email}</a></li>
-      <li><span class="muted">{t.ui.linkedinLabel}</span> <a href={t.contact.linkedin} rel="noopener">{t.contact.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a></li>
-      {t.contact.github && (
-        <li><span class="muted">{t.ui.githubLabel}</span> <a href={t.contact.github} rel="noopener">{t.contact.github.replace(/^https?:\/\//, '')}</a></li>
-      )}
-    </ul>
-    <p class="actions">
-      <a class="button" href={t.cv.own} download>{t.ui.downloadCv}</a>
-      <a class="button secondary" href={t.cv.other} download>{t.ui.downloadCvOther}</a>
-    </p>
+    <div class="outlet">
+      <p class="outlet-title">{t.contact.title}</p>
+      <p class="outlet-intro">{t.ui.contactIntro}</p>
+      <ul class="outlet-ways">
+        <li>
+          <span class="way-label mono">{t.ui.emailLabel}</span>
+          <a class="way-value" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
+          <button class="copy" type="button" data-copy={t.contact.email} data-done={t.ui.copied} hidden>{t.ui.copy}</button>
+          <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+        </li>
+        <li>
+          <span class="way-label mono">{t.ui.linkedinLabel}</span>
+          <a class="way-value" href={t.contact.linkedin} rel="noopener">{t.ui.viewProfile} <span aria-hidden="true">↗</span><span class="visually-hidden"> ({t.ui.linkedinLabel})</span></a>
+        </li>
+        {t.contact.github && (
+          <li>
+            <span class="way-label mono">{t.ui.githubLabel}</span>
+            <a class="way-value" href={t.contact.github} rel="noopener">{t.contact.github.replace(/^https?:\/\//, '')}</a>
+          </li>
+        )}
+        <li>
+          <span class="way-label mono">{t.ui.cvShort}</span>
+          <span class="way-buttons">
+            <a class="button" href={t.cv.own} download>{t.ui.downloadCv}</a>
+            <a class="button secondary" href={t.cv.other} download>{t.ui.downloadCvOther}</a>
+          </span>
+        </li>
+      </ul>
+    </div>
   </section>
 </Layout>
+
+<script>
+  // Copy button: stays hidden where the clipboard is unavailable.
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    const label = button.textContent;
+    const status = button.parentElement!.querySelector('[data-copy-status]')!;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+      } catch {
+        return; // permission denied: the address is still readable and clickable
+      }
+      button.textContent = status.textContent = button.dataset.done!;
+      setTimeout(() => {
+        button.textContent = label;
+        status.textContent = '';
+      }, 2000);
+    });
+  }
+
+  // The pipe fills with the scroll position; without JS or with reduced motion it is simply full.
+  const pipe = document.querySelector<HTMLElement>('.pipe');
+  if (pipe && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const box = pipe.getBoundingClientRect();
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const fill = atEnd ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.6 - box.top) / box.height));
+      pipe.style.setProperty('--fill', fill.toFixed(4));
+    };
+    addEventListener('scroll', () => { frame ||= requestAnimationFrame(update); }, { passive: true });
+    addEventListener('resize', update);
+    update();
+    pipe.classList.add('is-live');
+  }
+</script>

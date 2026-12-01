@@ -1,0 +1,11 @@
+---
+const { job, present } = Astro.props;
+---
+<li class="job node">
+  <p class="job-when mono">{job.start} – {job.end ?? present}</p>
+  <div>
+    <h3>{job.role}</h3>
+    <p class="job-where">{job.company}<span aria-hidden="true"> · </span>{job.location}</p>
+    {job.points.map((pt) => <p class="job-point">{pt}</p>)}
+  </div>
+</li>

@@ -5,29 +5,41 @@ import { content, langs } from '../../../content.js';
 // A detail page is generated only for projects with "detailPage": true.
 export const getStaticPaths = () =>
   langs.flatMap((lang) =>
-    content[lang].projects.filter((p) => p.detailPage).map((p) => ({ params: { lang, slug: p.slug }, props: { p } })),
+    content[lang].projects
+      .map((p, i) => ({ params: { lang, slug: p.slug }, props: { p, i } }))
+      .filter(({ props }) => props.p.detailPage),
   );
 
 const { lang } = Astro.params;
-const { p } = Astro.props;
+const { p, i } = Astro.props;
 const t = content[lang];
 const L = t.ui.projectLabels;
+const S = t.ui.stream;
 ---
-<Layout lang={lang} title={`${p.title} – ${t.hero.name}`} path={`projects/${p.slug}/`}>
+<Layout lang={lang} title={`${p.title} – ${t.hero.name}`} description={`${p.card.feed} ${p.card.product}`} path={`projects/${p.slug}/`}>
   <article class="detail">
-    <p><a href={`/${lang}/#projects`}>← {t.ui.backToProjects}</a></p>
+    <p class="back"><a href={`/${lang}/#projects`}>← {t.ui.backToProjects}</a></p>
+    <p class="unit-tag mono">U-{101 + i}<span aria-hidden="true"> · </span> <span class="unit-context">{p.context}</span></p>
     <h1>{p.title}</h1>
-    <dl>
-      <dt>{L.problem}</dt><dd>{p.problem}</dd>
-      <dt>{L.whatIDid}</dt><dd>{p.whatIDid}</dd>
-      <dt>{L.tools}</dt>
-      <dd><ul class="tags">{p.tools.map((tool) => <li>{tool}</li>)}</ul></dd>
-      <dt>{L.result}</dt><dd>{p.result}</dd>
-      {p.publication && (<><dt>{L.publication}</dt><dd><a href={p.publication.url} rel="noopener">{p.publication.text}</a></dd></>)}
-    </dl>
+    <ol class="detail-stream">
+      <li>
+        <h2><span class="mono" aria-hidden="true">{S.feed}</span> {L.problem}</h2>
+        <p>{p.problem}</p>
+      </li>
+      <li>
+        <h2><span class="mono" aria-hidden="true">{S.process}</span> {L.whatIDid}</h2>
+        <p>{p.whatIDid}</p>
+        <ul class="tags" aria-label={L.tools}>{p.tools.map((tool) => <li>{tool}</li>)}</ul>
+      </li>
+      <li class="is-product">
+        <h2><span class="mono" aria-hidden="true">{S.product}</span> {L.result}</h2>
+        <p>{p.result}</p>
+        {p.publication && <p class="publication"><span class="muted">{L.publication}:</span> <a href={p.publication.url} rel="noopener">{p.publication.text}</a></p>}
+      </li>
+    </ol>
     {p.images.map((img) => (
       <figure>
-        <img src={img.src} alt={img.alt} />
+        <div class="plate"><img src={img.src} alt={img.alt} /></div>
         <figcaption aria-hidden="true">{img.alt}</figcaption>
       </figure>
     ))}

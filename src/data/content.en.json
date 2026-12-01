@@ -9,13 +9,11 @@
     "nav": {
       "projects": "Projects",
       "experience": "Experience",
-      "education": "Education",
-      "skills": "Skills",
+      "skills": "Skills & education",
       "contact": "Contact"
     },
-    "switchLanguage": "Deutsch",
     "switchLanguageLabel": "Diese Seite auf Deutsch",
-    "downloadCv": "Download CV (English)",
+    "downloadCv": "Download CV",
     "downloadCvOther": "Lebenslauf (Deutsch)",
     "projectLabels": {
       "problem": "Problem",
@@ -26,7 +24,7 @@
     },
     "smallProjectsTitle": "Smaller academic projects",
     "certificatesTitle": "Certificates",
-    "readMore": "Read more",
+    "readMore": "Project details",
     "backToProjects": "Back to projects",
     "legal": "Legal notice",
     "present": "present",
@@ -34,13 +32,36 @@
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
     "githubLabel": "GitHub",
-    "highlightsLabel": "Key figures"
+    "highlightsLabel": "Key figures",
+    "navLabel": "Main",
+    "cvShort": "CV",
+    "educationTitle": "Education",
+    "earlierShow": "Show {n} earlier roles",
+    "earlierHide": "Hide earlier roles",
+    "viewProfile": "View profile",
+    "copy": "Copy",
+    "copied": "Copied",
+    "stream": {
+      "intro": "Every project reads like a process:",
+      "feed": "Feed",
+      "feedHint": "the problem",
+      "process": "Process",
+      "processHint": "what I did",
+      "product": "Product",
+      "productHint": "the result"
+    },
+    "levels": [
+      "basic",
+      "good",
+      "advanced"
+    ]
   },
   "hero": {
     "name": "Akshay Ujjani Narasimhaiah",
-    "role": "Process & Project Engineer: process optimization, thermal processes and CFD",
+    "role": "Process & Project Engineer",
+    "statement": "I measure, model and improve thermal processes.",
     "location": "Magdeburg, Germany",
-    "bio": "I'm a process engineer based in Magdeburg. For two years I ran tunnel kilns, drying plants and steam generators at a roof-tile plant. After that I spent two years at Otto-von-Guericke University Magdeburg researching how process control affects the energy demand of microwave dryers. I also build simulation models in OpenFOAM and COMSOL to answer practical plant questions about energy use, safety and throughput. I'm looking for a role in Germany in process engineering, plant engineering, project engineering or simulation.",
+    "bio": "Two years running tunnel kilns, drying plants and steam generators at a roof-tile plant, then two years of microwave-drying research at Otto-von-Guericke University Magdeburg. I build simulation models in OpenFOAM and COMSOL to answer practical plant questions about energy use, safety and throughput.",
     "openTo": "Open to: process, plant, project and simulation roles · Germany · all process industries",
     "headshot": {
       "src": "/images/headshot.jpg",
@@ -49,22 +70,37 @@
   },
   "highlights": [
     {
+      "value": "+20%",
+      "label": "product quality at Nelskamp"
+    },
+    {
+      "value": "−10%",
+      "label": "production lead time at Nelskamp"
+    },
+    {
       "value": "2 years",
       "label": "running tunnel kilns, drying plants and steam generators"
     },
     {
-      "value": "+20% / −10%",
-      "label": "product quality / production lead time at Nelskamp"
-    },
-    {
       "value": "3 + 1",
-      "label": "conference presentations and publication on microwave drying"
+      "label": "conference presentations and a publication on microwave drying"
     }
   ],
   "projects": [
     {
       "slug": "microwave-drying",
-      "title": "Microwave drying of roof tiles (research project, OVGU)",
+      "title": "Microwave drying of roof tiles",
+      "context": "Research project · OVGU Magdeburg",
+      "card": {
+        "feed": "Gas-fired dryers use a lot of energy. Microwave drying could cut energy use by 50% and lead time by 75%, depending on how the process is run.",
+        "process": "Test plan, dryer characterisation and 3D electromagnetic and thermal models in COMSOL.",
+        "product": "Project report, three conference presentations and one publication.",
+        "tools": [
+          "COMSOL Multiphysics",
+          "Energy balances",
+          "Laboratory measurement"
+        ]
+      },
       "problem": "Gas-fired convective dryers use a lot of energy. Microwave drying could cut energy use by 50% and lead time by 75%, but how the process is run decides how much of that is achieved.",
       "whatIDid": "In a BMWK-funded IGF research project, I designed and ran the test plan for roof tiles and characterised the microwave dryer with impedance tuning, reflected-power measurements and energy balances. I formulated the drying model, built 3D electromagnetic and thermal simulations of the whole drying chamber in COMSOL Multiphysics, and coordinated the technical upgrade of the laboratory dryer with the project partner MFPA Weimar.",
       "tools": [
@@ -91,7 +127,19 @@
     },
     {
       "slug": "pem-separator",
-      "title": "Anode water separator for PEM electrolysis (master thesis, FEST GmbH)",
+      "title": "Anode water separator for PEM electrolysis",
+      "context": "Master thesis · FEST GmbH",
+      "card": {
+        "feed": "Separate the oxygen from the anode water reliably, in a vessel as compact as possible.",
+        "process": "Two-phase CFD model in OpenFOAM comparing baffle-plate designs and operating pressures.",
+        "product": "Best baffle design and pressure found. FEST used the results to scale up the separator.",
+        "tools": [
+          "OpenFOAM",
+          "SALOME",
+          "snappyHexMesh",
+          "ParaView"
+        ]
+      },
       "problem": "Modular PEM electrolyzer systems need a separator vessel that reliably separates the oxygen from the water leaving the anode, in a vessel that is as compact as possible.",
       "whatIDid": "I implemented a CFD model of the two-phase separation in the anode water separator and compared baffle-plate designs and operating pressures.",
       "tools": [
@@ -116,7 +164,18 @@
     },
     {
       "slug": "hydrogen-ex-zone",
-      "title": "Explosion-protection zone for a hydrogen vent line (internship, FEST GmbH)",
+      "title": "Ex-zone for a hydrogen vent line",
+      "context": "Internship · FEST GmbH",
+      "card": {
+        "feed": "The explosion-protection zone around the vent line had been estimated too large.",
+        "process": "Simulated the hydrogen release for several wind cases in FDS and Fluent.",
+        "product": "A simulation-based Ex-zone replaced the overestimated one.",
+        "tools": [
+          "FDS",
+          "Smokeview",
+          "ANSYS Fluent"
+        ]
+      },
       "problem": "The Ex-zone around the vent line of a PEM electrolysis plant had been estimated too large.",
       "whatIDid": "I simulated the hydrogen release from the vent line for several wind cases with FDS and Fluent and evaluated the results in Smokeview.",
       "tools": [
@@ -140,7 +199,17 @@
     },
     {
       "slug": "bosch-cycle-time",
-      "title": "Cycle-time reduction for feed pump sliding tappets (Bosch Limited)",
+      "title": "Shorter cycle time for feed pump sliding tappets",
+      "context": "Student project · Bosch Limited",
+      "card": {
+        "feed": "Finishing took two machining steps and limited the output per shift.",
+        "process": "Optimised the grinding parameters with the Taguchi method, in a team of four.",
+        "product": "One grinding step instead of two: shorter cycle time and one machine no longer needed.",
+        "tools": [
+          "Taguchi method",
+          "Bosch Production System"
+        ]
+      },
       "problem": "Finishing the sliding tappets for feed pumps took two machining steps and limited the output per shift.",
       "whatIDid": "In a four-person student project at Bosch, we optimized the grinding parameters with the Taguchi method so that one grinding step replaced grinding plus super-finishing.",
       "tools": [
@@ -172,30 +241,13 @@
       "text": "Analysed the flow characteristics of the air flow around an eagle."
     }
   ],
-  "approach": {
-    "title": "How I work",
-    "steps": [
-      {
-        "title": "Measure",
-        "text": "Test plans, energy balances and plant data, from the laboratory microwave dryer to the roof-tile plant."
-      },
-      {
-        "title": "Model",
-        "text": "CFD and multiphysics models in OpenFOAM, COMSOL Multiphysics, FDS and Fluent."
-      },
-      {
-        "title": "Improve",
-        "text": "Turn the results into design and operating decisions: separator design, Ex-zones, grinding parameters."
-      }
-    ]
-  },
   "experience": [
     {
       "role": "Research Associate",
       "company": "Chair of Thermal Process Engineering, Otto-von-Guericke University",
       "location": "Magdeburg",
-      "start": "Aug 2024",
-      "end": "Oct 2026",
+      "start": "08/2024",
+      "end": "10/2026",
       "points": [
         "Energy demand of microwave dryers in a BMWK-funded IGF research project."
       ]
@@ -204,8 +256,8 @@
       "role": "Process Engineer",
       "company": "Dachziegelwerke Nelskamp GmbH",
       "location": "Groß Ammensleben",
-      "start": "Sep 2022",
-      "end": "Jul 2024",
+      "start": "09/2022",
+      "end": "07/2024",
       "points": [
         "Ran tunnel kilns, drying plants and steam generators; product quality up 20%, production lead time down 10%."
       ]
@@ -214,8 +266,8 @@
       "role": "Master Thesis Student",
       "company": "FEST GmbH",
       "location": "Goslar",
-      "start": "Jan 2022",
-      "end": "Aug 2022",
+      "start": "01/2022",
+      "end": "08/2022",
       "points": [
         "CFD model of an anode water separator for PEM electrolysis."
       ]
@@ -224,8 +276,8 @@
       "role": "Process Engineering Intern",
       "company": "FEST GmbH",
       "location": "Goslar",
-      "start": "Nov 2021",
-      "end": "Dec 2021",
+      "start": "11/2021",
+      "end": "12/2021",
       "points": [
         "Hydrogen release simulation to define Ex-zones."
       ]
@@ -234,8 +286,8 @@
       "role": "Student Research Assistant",
       "company": "Institute of Fluid Dynamics and Thermodynamics, OVGU",
       "location": "Magdeburg",
-      "start": "Jul 2021",
-      "end": "Sep 2021",
+      "start": "07/2021",
+      "end": "09/2021",
       "points": [
         "Validated CFD results against mini-plant data."
       ]
@@ -244,8 +296,8 @@
       "role": "Graduate Engineering Trainee",
       "company": "Abhiyanta Inc.",
       "location": "Bengaluru, India",
-      "start": "Jul 2018",
-      "end": "Mar 2019",
+      "start": "07/2018",
+      "end": "03/2019",
       "points": [
         "3D and 2D CAD of equipment and custom OEM machines (AutoCAD, SolidWorks)."
       ]
@@ -254,8 +306,8 @@
       "role": "Project Trainee",
       "company": "Bosch Limited",
       "location": "Bengaluru, India",
-      "start": "Jan 2018",
-      "end": "Apr 2018",
+      "start": "01/2018",
+      "end": "04/2018",
       "points": [
         "Shorter machining cycle time through optimized grinding parameters."
       ]
@@ -266,8 +318,8 @@
       "degree": "Master of Science, Chemical and Energy Engineering",
       "school": "Otto-von-Guericke University Magdeburg",
       "location": "Germany",
-      "start": "October 2019",
-      "end": "September 2022",
+      "start": "10/2019",
+      "end": "09/2022",
       "notes": [
         "German grade: 2.0 (1.0 = best).",
         "Focus: Computational Fluid Dynamics (CFD), Numerical Simulation, Advanced Fluid Dynamics, Process Systems Engineering, Plant Design and Process Safety, Thermal and Mechanical Process Engineering."
@@ -277,8 +329,8 @@
       "degree": "Bachelor of Engineering, Mechanical Engineering",
       "school": "Visvesvaraya Technological University",
       "location": "Bengaluru, India",
-      "start": "June 2014",
-      "end": "July 2018",
+      "start": "06/2014",
+      "end": "07/2018",
       "notes": [
         "German grade: 2.0 (modified Bavarian formula).",
         "Focus: Control Engineering, Hydraulics and Pneumatics, Fluid Mechanics, Thermodynamics."
@@ -292,7 +344,7 @@
         "Process optimization",
         "Process simulation",
         "Process safety",
-        "CO2 emission reduction",
+        "CO₂ emission reduction",
         "Drying technology",
         "Microwave drying",
         "Thermal processes",
@@ -351,6 +403,7 @@
     "Introduction to Programming with MATLAB (Coursera, Oct 2020)"
   ],
   "contact": {
+    "title": "Looking for a process, plant, project or simulation engineer?",
     "email": "akshayun1996@gmail.com",
     "linkedin": "https://www.linkedin.com/in/akshay-ujjani-narasimhaiah-523932116",
     "github": null
