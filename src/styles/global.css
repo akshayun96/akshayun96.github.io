@@ -153,7 +153,7 @@ main .hero { position: relative; padding-bottom: 3rem; }
 .status { --node-top: 0.45em; margin: 0 0 1.25rem; font-size: 0.85rem; color: var(--muted); }
 .hero h1 { margin-bottom: 0.4rem; }
 .hero .role { margin: 0; font-size: 1.15rem; font-weight: 500; color: var(--flow); }
-.hero .statement { max-width: 30ch; margin: 1.5rem 0 0.75rem; font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+.hero .statement { max-width: 40rem; text-wrap: balance; margin: 1.5rem 0 0.75rem; font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
 .hero .bio { max-width: 40rem; margin: 0; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 1.75rem 0 0; }
 .open-to { margin: 1rem 0 0; font-size: 0.9rem; color: var(--muted); }
